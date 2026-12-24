@@ -1,0 +1,19 @@
+{
+  "name": "muralink",
+  "version": "0.1.7",
+  "description": "Run Muralink's design apps on your Canvas from chat: renders, image edits, video, 3D and CAD, plus project Tasks and Budget.",
+  "author": {
+    "name": "Muralink",
+    "url": "https://muralinkai.com"
+  },
+  "homepage": "https://muralinkai.com",
+  "keywords": [
+    "muralink",
+    "architecture",
+    "interior design",
+    "rendering",
+    "canvas",
+    "mcp"
+  ],
+  "mcpServers": "./.mcp.json"
+}
