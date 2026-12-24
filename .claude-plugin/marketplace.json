@@ -1,0 +1,17 @@
+{
+  "name": "muralink",
+  "owner": {
+    "name": "Muralink",
+    "url": "https://muralinkai.com"
+  },
+  "metadata": {
+    "description": "Muralink for Claude: the Muralink connector plus skills for design renders, image edits, video, 3D, Tasks and Budget."
+  },
+  "plugins": [
+    {
+      "name": "muralink",
+      "source": "./plugins/muralink",
+      "description": "Run Muralink's design apps on your Canvas from chat, and manage project Tasks and Budget."
+    }
+  ]
+}
