@@ -5,7 +5,9 @@ description: Change existing images on a Muralink Canvas, and draw on Muralink w
 
 # Muralink image edits
 
-Read the `muralink` skill first for finding the image, uploads, credits and tracking runs. Always edit the exact node or version the user means: identify it as the `muralink` skill describes ("Find the right image"), pass its `node_id` and `mapping_id`, and ask if several images could match. An image that is still generating cannot be edited until it is done.
+Read the `muralink` skill first. For a chat photo without a chosen Canvas, call `resolve_chat_canvas` with `{}` before creating an upload link or opening the editor. Follow the core skill's project and Canvas questions and wait for each answer. An attachment alone never requests a new Canvas.
+
+Edit the exact node or version the user means. Follow “Find the right image” in the core skill, pass its `node_id` and `mapping_id`, and ask if several images could match. Wait for an image to finish generating before editing it.
 
 ## Choose the edit
 

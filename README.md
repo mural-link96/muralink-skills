@@ -4,7 +4,9 @@ The Muralink connector and skills in one Claude plugin. Installing it connects C
 
 ## What's inside
 
-Version 0.1.7 uses the current workspace when you switch pages. The upload picker accepts Revit projects and families. Change Aspect Ratio uses Claude's question card for any missing ratio or resolution. These features require the corresponding connector update.
+Version 0.1.8 chooses a destination before uploading or editing, including photos attached to a new chat. Claude asks which project to use when there are several, then offers editable Canvases and a new Canvas where permitted. It reuses a single editable Canvas or creates the first Canvas in an unambiguous empty project. A website default never answers the project question. This flow requires the connector's `resolve_chat_canvas` tool.
+
+The plugin uses the current workspace when you switch pages. The upload picker accepts Revit projects and families. Change Aspect Ratio uses Claude's question card for any missing ratio or resolution.
 
 This preview connects to the **development server** at `https://mcp-dev.muralinkai.com/mcp`. You sign in with your own account. In expanded view you work in Canvas. Chat cards stay linked for side-by-side review. When direct upload is unavailable, the fallback picker can appear over Canvas. Continue only uploads or attaches the file.
 

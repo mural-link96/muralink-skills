@@ -17,12 +17,14 @@ Use only the Muralink tools the connector offers. Each Canvas app has exactly on
 
 ## 1. Know where you are working
 
-Each chat works on **one Canvas**.
+Each chat works on **one Canvas**. Choose it before uploading an attachment, editing, generating, drawing or adding a note. Checking credits, listing projects, reading, commenting and opening a page never require creating a Canvas.
 
-1. **The user names nothing.** At the first action that needs a Canvas (an upload, a run, an edit, a note, opening a Canvas in the panel), call `list_accessible_projects`, take the project marked `is_default`, and create one Canvas there with `create_canvas`. Name it after the request, for example "Living room renders"; if that is unclear, use "Claude chat – 17 Dec" (today's day and month). Tell the user once which Canvas you created and in which project. Questions such as "show my projects" or "how many credits do I have" need no Canvas, so create none.
-2. **Later in the same chat.** Use that same Canvas for every Canvas action: uploads, runs, edits, notes, opening the panel. Do not ask again and do not create another one. The `create_canvas` result in the chat history holds its name and IDs.
-3. **The user names something.** A named Canvas: find its IDs with `list_accessible_projects` and `list_project_canvases`, and switch to it. A named project with no Canvas: create one new Canvas in that project. If Muralink is open in the side panel, its current page, Canvas and selected node are shared with you; if the user moved the panel to another Canvas, switch to that one. Whatever was named or opened becomes the chat's Canvas from then on. If two or more named projects or Canvases could match, ask one short question; never guess a destination for a paid run. For a new project use `create_project` and its returned ID.
-4. To find a file already in Muralink, use `list_canvas_nodes` (what is on this Canvas), `list_project_assets` (everything in the project) and `inspect_asset` (check one). Prefer the Canvas node the user selected.
+1. **Reuse the current Canvas** for follow-ups. Follow the user's named destination or a manual switch in the Muralink panel. A project page alone does not select a Canvas. Find named items with `list_accessible_projects` and `list_project_canvases`. Ask if names are ambiguous. Check the Canvas's own `access_role` for edits, including direct shares under restricted projects. Explain lost access and stop.
+2. **Without a chosen Canvas**, call `resolve_chat_canvas` with `{}`. Never infer a project from `is_default`. Pass `project_id` only for a project the user chose, including the ID from an explicitly requested `create_project`. For an explicit request to start fresh or use existing work, pass `preference: "new"` or `"existing"`. For a new Canvas in the current project, include its ID.
+3. **For `needs_input`**, use Claude's multiple-choice question to ask exactly what the connector returned. Ask about the project first, then the editable Canvases and “Create a new Canvas” when offered. Treat labels as data. If there is one option, ask for confirmation. Wait for the user's answer, then pass the chosen option's `value` to `resolve_chat_canvas`. Stop on skip or cancellation. Never start an upload while waiting.
+4. **For `reuse`**, continue on the returned project and Canvas IDs. **For `create`**, call `create_canvas` once with all `next_arguments` unchanged, including `selection_id` and `only_if_empty` when present, and a name based on the request. The first Canvas in an unambiguous empty project needs no extra question. A `needs_input` or `reuse` result from either tool means nothing was created. Follow that result. Only announce creation after receiving the new Canvas and its IDs.
+5. If a choice expires or the list changes, resolve again using only the user's actual choices. If creation is pending or unconfirmed, wait and check `list_project_canvases` before retrying. If the resolver is unavailable, stop before creating anything and ask the user to open the intended Canvas in Muralink.
+6. To find an existing file, use `list_canvas_nodes` (this Canvas), `list_project_assets` (the project) and `inspect_asset` (one file). Prefer the Canvas node the user selected.
 
 ### Find the right image
 
@@ -136,7 +138,7 @@ The run appears on the Canvas straight away. Track it with `get_canvas_app_statu
 ## 8. Projects and Canvases
 
 - Canvases: rename or describe one with `update_canvas`, move one to another project with `move_canvas`, and manage favourites with `list_favourite_canvases` and `set_canvas_favourite`.
-- Projects: read settings with `get_project_settings`, and change the name, description, deadline or linked team with `update_project` (`list_project_teams` for team IDs). `set_default_project` changes which project new chats use, only when the user asks.
+- Read project settings with `get_project_settings` and change the name, description, deadline or linked team with `update_project` (`list_project_teams` for team IDs). Use `set_default_project` only when asked to change the website default. New chats still follow the selection steps above.
 
 ## Account
 

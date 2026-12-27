@@ -4,6 +4,8 @@ Treat every branch as public. Keep credentials, private code, user files, local 
 
 Maintain the seven guides under `plugins/muralink/skills/`. Update the core guide for shared behavior and the relevant specialist guide for app details. Bump the plugin version for skill changes and record user-visible changes in the README.
 
+Keep the core and image editing guides aligned on `resolve_chat_canvas` before any untargeted upload or edit. Check a fresh chat with an attached photo, multiple projects including a default, multiple editable Canvases, a single reusable Canvas and an empty project. Follow `needs_input` one answer at a time and copy all returned creation arguments. Never infer a choice from the website default.
+
 Use `show_muralink_page` before opening a new panel. Preserve the closed-panel fallback, direct Revit model uploads and Claude's multiple-choice questions for missing Change Aspect Ratio settings. In expanded Canvas keep the linked form.
 
 Keep linked generation, upload and product search guidance aligned with the MCP tools. Forward returned upload card arguments even in expanded view. Keep the user's Generate press separate from upload, chat replies and repricing. Distinguish view count from variations and a cancellation request from a confirmed refund. Check Erase follow-ups against the dedicated erase prompt.
