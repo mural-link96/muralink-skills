@@ -7,6 +7,8 @@ description: Make and change videos with Muralink. Use when the user wants to an
 
 Read the `muralink` skill first for finding media, uploads, credits and tracking runs. Video runs cost more than images and take longer, so settle the inputs before running.
 
+For a sequence such as upscale then animate, follow the core guide. Open one Canvas and use `multi_step: true` on the first paid app when available. Pass the chosen end frame to `follow_canvas_run` and use the verified result as the starting frame. Preserve the user's duration and motion instructions. Wait for the user's Generate press on each paid step.
+
 ## Choose the app
 
 | Source | Wanted | Use |

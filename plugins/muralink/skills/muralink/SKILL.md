@@ -65,6 +65,18 @@ Ordinary Canvas uploads accept images up to 24 MiB, videos up to 100 MiB and mod
 
 Never ask for image base64, passwords or tokens in chat.
 
+## Follow a sequence of generations
+
+When a user asks for dependent steps in one message, keep the order, settings and saved references from that message. Resolve ambiguous images and missing choices such as duration up front. Use one linked Canvas. Confirm the intended first image and any named end frame before starting. Prepare only one step at a time.
+
+Use `show_muralink_page` for the chosen Canvas. Call `open_muralink` once if the panel is closed. Respect an explicit request to stay on another page. On older connectors without `multi_step`, make sure Canvas is already open before requesting the first paid step.
+
+1. On the first paid tool that offers `multi_step`, set it to `true` and preserve it when answering questions. For uploads use `continue_with.multi_step`. Leave it out for a single action. On `confirmation_required` call `show_spend_confirmation` immediately. The user presses Generate for each paid step, even if Auto-Approve is on. Leave editor Save and Blend to the user.
+2. When available, call `follow_canvas_run` in that same reply, immediately after showing the confirmation or editor. Pass project and Canvas IDs, `form_key` copied from `canvas_form` or `form_key`, and `next_steps` containing the remaining tool names in order. For a submitted run without a form, pass all `job_ids` instead. Use an empty list of next steps for the final run. Start following even while the card says **Connecting to Canvas**. If it stalls, direct the user to **Retry connection** on that card. Keep the same form and never submit a duplicate. A confirmation token alone cannot identify the job.
+3. For “upscale this and animate into the kitchen”, follow the upscale with `next_steps: ["animate_image"]` and `end_frame` containing the kitchen's verified `node_id` and `mapping_id`. For multiple variations use `output_number` only for an explicit one-based choice. Keep the other settings in chat.
+4. While the task is running, do not open another app on that output. On `completed`, if the user still wants the step, call `next_tool` with the exact `next_arguments` plus their settings. Preserve the request ID and pinned media. No new “continue” message is needed. Show its confirmation or editor, then use `next_watch` with the new form key or jobs. Never replay a completed step. If the user changed direction, respect that change.
+5. On `waiting` repeat only the indicated status check while this turn remains active. Stop on cancellation, lost permissions, missing sources, changed versions or failure. Ask for a choice when results are ambiguous. If the client cannot follow a run, explain the limitation and check the existing job when the user returns. Never treat cancellation of a watch as cancellation or refund of a generation.
+
 ## 4. Choose the app
 
 | The user wants | Tool | Skill with details |
@@ -125,7 +137,7 @@ The server decides when a run needs the user's approval; do not ask in text firs
 
 ## 6. Follow the run
 
-The run appears on the Canvas straight away. Track it with `get_canvas_app_status` using the returned `job_id`. Report a result only when the status is `completed`, then give the bill in one line: credits used and credits left.
+For dependent steps, follow the sequence instructions above. For a single job, use `get_canvas_app_status` with the returned `job_id`. Report a result only when the status is `completed`, then give the bill in one line: credits used and credits left.
 
 - If a run fails, explain why and report a refund only when the result confirms one.
 - After a timeout, check the existing job before running again. Reuse the same `client_request_id` when retrying the same request, and use a new one only for an intentional repeat.
