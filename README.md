@@ -4,6 +4,8 @@ The Muralink connector and skills in one Claude plugin. Installing it connects C
 
 ## What's inside
 
+Version 0.1.13 teaches Claude to open the selected project's Trash in the current workspace and choose Media, Canvas, Pages, Product Search or BOQ Products. Viewing Trash requires Edit or Full project access. Restoring an item takes a separate request.
+
 Version 0.1.12 teaches Claude to recover an exact Trash entry, browse manual and bookmarked products across all pages, and review generated video using labeled stills. 3D Video to Render takes 4–30 seconds and up to eight reference images. These features need the corresponding tools on the connected MCP server.
 
 Version 0.1.11 guides Claude through dependent generations from the first confirmation. With an updated connector and a host that supports tracking, Claude can prepare an image, upscale it and set up the animation in the same conversation. You press Generate for each paid step. If Canvas is still opening, the first card waits for it and offers **Retry connection** after ten seconds.

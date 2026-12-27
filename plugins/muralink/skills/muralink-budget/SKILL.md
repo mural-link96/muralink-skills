@@ -35,7 +35,7 @@ For a product request, use `show_muralink_page` with `page: "product_search"` an
 - For My products, use `list_project_products` to include manual uploads and bookmarks. Use `q` for a name, SKU, supplier, category or type. For bookmarks with their search IDs, use `list_saved_products`. For a complete list, pass each `next_cursor` back as `cursor` on the same tool, project and filter until it returns null. Keep library IDs separate from search IDs.
 - `save_found_product` adds a search result to My products or removes it. To put a chosen product in the budget, add it with `add_boq_item_from_url`.
 
-For a deleted search or Budget product, follow the Trash instructions in `muralink`. Use `type` of `product_search` or `boq_product`. Removing a bookmark is a separate action.
+To show deleted searches or Budget products, open `page: "trash"` with `trash_tab` set to `product_search` or `boq_product` and a verified `project_id`. For a deleted search or Budget product, follow the Trash instructions in `muralink`. Use `type` of `product_search` or `boq_product`. Removing a bookmark is a separate action.
 
 ## Sourcing products by hand
 
