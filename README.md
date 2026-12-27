@@ -4,7 +4,7 @@ The Muralink connector and skills in one Claude plugin. Installing it connects C
 
 ## What's inside
 
-Version 0.1.9 keeps project and Canvas selection in chat even when Claude cannot see `resolve_chat_canvas`. It follows the connector's questions before uploading or editing, including for photos and 3D models attached to a new chat. Claude asks which project to use when there are several, then offers editable Canvases and a new Canvas where permitted. It reuses a single visible editable Canvas or creates the first Canvas in an unambiguous empty project. A website default never answers the project question.
+Version 0.1.10 offers **Create a new Canvas** alongside even one existing Canvas when you have Edit or Full access to the project. Claude asks which project to use when there are several, then shows the Canvases you can edit. It creates the first Canvas in an unambiguous empty project and keeps follow-ups on the Canvas you chose. Selection stays in chat even when Claude cannot see `resolve_chat_canvas`. A website default never answers the project question.
 
 The plugin uses the current workspace when you switch pages. The upload picker accepts Revit projects and families. Change Aspect Ratio uses Claude's question card for any missing ratio or resolution.
 
