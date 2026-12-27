@@ -4,7 +4,13 @@ The Muralink connector and skills in one Claude plugin. Installing it connects C
 
 ## What's inside
 
-Version 0.1.9 keeps project and Canvas selection in chat even when Claude cannot see `resolve_chat_canvas`. It follows the connector's questions before uploading or editing, including for photos and 3D models attached to a new chat. Claude asks which project to use when there are several, then offers editable Canvases and a new Canvas where permitted. It reuses a single visible editable Canvas or creates the first Canvas in an unambiguous empty project. A website default never answers the project question.
+Version 0.1.13 teaches Claude to open the selected project's Trash in the current workspace and choose Media, Canvas, Pages, Product Search or BOQ Products. Viewing Trash requires Edit or Full project access. Restoring an item takes a separate request.
+
+Version 0.1.12 teaches Claude to recover an exact Trash entry, browse manual and bookmarked products across all pages, and review generated video using labeled stills. 3D Video to Render takes 4–30 seconds and up to eight reference images. These features need the corresponding tools on the connected MCP server.
+
+Version 0.1.11 guides Claude through dependent generations from the first confirmation. With an updated connector and a host that supports tracking, Claude can prepare an image, upscale it and set up the animation in the same conversation. You press Generate for each paid step. If Canvas is still opening, the first card waits for it and offers **Retry connection** after ten seconds.
+
+Version 0.1.10 offers **Create a new Canvas** alongside even one existing Canvas when you have Edit or Full access to the project. Claude asks which project to use when there are several, then shows the Canvases you can edit. It creates the first Canvas in an unambiguous empty project and keeps follow-ups on the Canvas you chose. Selection stays in chat even when Claude cannot see `resolve_chat_canvas`. A website default never answers the project question.
 
 The plugin uses the current workspace when you switch pages. The upload picker accepts Revit projects and families. Change Aspect Ratio uses Claude's question card for any missing ratio or resolution.
 

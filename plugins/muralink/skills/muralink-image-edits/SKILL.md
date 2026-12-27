@@ -9,6 +9,8 @@ Read the `muralink` skill first. For a chat photo without a chosen Canvas, call 
 
 Edit the exact node or version the user means. Follow “Find the right image” in the core skill, pass its `node_id` and `mapping_id`, and ask if several images could match. Wait for an image to finish generating before editing it.
 
+For a requested sequence such as image → 8K → animation, follow the core guide's sequence steps. Open one Canvas, set `multi_step: true` on the first paid app when supported and call `follow_canvas_run` with its form key as soon as the card appears. Use the verified output for the next step. Never repeat a generation to reconnect.
+
 ## Choose the edit
 
 Each app has one tool. Edits that use the website's image editor open on the image in Muralink's side panel, with the editor's full form in the chat; the user presses its paid button there. Follow-up changes ("warmer", "only the back wall") go through `change_editor_form` with the form's `form_key`.
