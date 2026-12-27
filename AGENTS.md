@@ -4,6 +4,8 @@ Treat every branch as public. Keep credentials, private code, user files, local 
 
 Maintain the seven guides under `plugins/muralink/skills/`. Update the core guide for shared behavior and the relevant specialist guide for app details. Bump the plugin version for skill changes and record user-visible changes in the README.
 
+Keep Trash selection and both paginated product lists aligned with the connector. Check a manual upload and a bookmark beyond page one. Keep the video guide aligned on 4–30 second walkthroughs, eight optional references and read-only inspection of the active saved video. Describe only the sampled stills. Exclude inspection from generation plans.
+
 Keep the core and image editing guides aligned on `resolve_chat_canvas` when available and in-chat selection when missing. Check fresh chats with an attached photo or 3D model, multiple projects including a default, multiple editable Canvases and an empty project. With one editable Canvas, offer a new Canvas if project permissions allow creation. Test a direct share without creation rights separately. Follow `needs_input` one answer at a time. Use the returned `next_tool` and the complete chosen arguments. Never infer a choice from the website default or ask users to create a Canvas manually.
 
 Use `show_muralink_page` before opening a new panel. Preserve the closed-panel fallback, direct Revit model uploads and Claude's multiple-choice questions for missing Change Aspect Ratio settings. In expanded Canvas keep the linked form.

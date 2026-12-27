@@ -12,6 +12,7 @@ Use only the Muralink tools the connector offers. Each Canvas app has exactly on
 **Stay in Muralink.** Once a chat uses Muralink, keep its creative work there, even when a later message does not name Muralink:
 
 - "Draw", "sketch", "whiteboard", "floorplan drawing", "draw a layout" or "draw a diagram": a new drawing goes on a Muralink whiteboard (`open_whiteboard`); a drawing on an existing image goes to Sketch Tools (`sketch_on_image`). Do not make a Claude artifact, whiteboard, SVG or code drawing instead. Do that only if the user asks for one by name.
+- For My products, use `list_project_products` to include manual uploads and bookmarks. Use `q` for a name, SKU, supplier, category or type. For bookmarks with their search IDs, use `list_saved_products`. For a complete list, pass each `next_cursor` back as `cursor` on the same tool, project and filter until it returns null. Keep library IDs separate from search IDs.
 - "Find", "buy" or "source" products: Muralink's product search (`search_products`, `plan_room_products`), see muralink-budget.
 - Renders, edits, videos and 3D: the app tools below, on this chat's Canvas.
 
@@ -139,6 +140,7 @@ The server decides when a run needs the user's approval; do not ask in text firs
 
 For dependent steps, follow the sequence instructions above. For a single job, use `get_canvas_app_status` with the returned `job_id`. Report a result only when the status is `completed`, then give the bill in one line: credits used and credits left.
 
+- When asked to review a finished generated video, call `inspect_video_frames` with the saved `project_id`, `canvas_id`, `node_id` and `mapping_id` when available. Use the completed run's output after tracking. Cite sample labels and approximate times. Only describe visible evidence. Stills cannot verify smooth motion, timing between samples or audio. If unavailable, say what remains unchecked.
 - If a run fails, explain why and report a refund only when the result confirms one.
 - After a timeout, check the existing job before running again. Reuse the same `client_request_id` when retrying the same request, and use a new one only for an intentional repeat.
 - To show a result in chat, use `read_inline_result_image` when available; otherwise point the user to the Canvas.
@@ -155,6 +157,7 @@ For dependent steps, follow the sequence instructions above. For a single job, u
 
 ## 8. Projects and Canvases
 
+- To recover a deleted Canvas, page, media file, product search or Budget product, use `list_trash` with the verified project and the matching `type`. Filter by `q` if helpful and follow `next_page`. Check the name and deletion time. If several entries fit, ask which one. Only for a requested restore, call `restore_trash_item` with that row's `trash_id` and `ref_id` and the same project, type, page and filters. If the result is uncertain, check Trash and the project before retrying. Project Edit or Full access is required.
 - Canvases: rename or describe one with `update_canvas`, move one to another project with `move_canvas`, and manage favourites with `list_favourite_canvases` and `set_canvas_favourite`.
 - Read project settings with `get_project_settings` and change the name, description, deadline or linked team with `update_project` (`list_project_teams` for team IDs). Use `set_default_project` only when asked to change the website default. New chats still follow the selection steps above.
 
